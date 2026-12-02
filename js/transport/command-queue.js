@@ -21,6 +21,7 @@ export class CommandQueue {
     this.readyWaiters = [];
 
     // Listen to transport events
+    this.transport.on("connected", () => { this.isTelescopeReady = true; });
     this.transport.on("ready", () => this.onReadyReceived());
     this.transport.on("busy", () => this.onBusyReceived());
     this.transport.on("disconnected", () => this.onDisconnected());
@@ -28,6 +29,8 @@ export class CommandQueue {
 
   setTransport(transport) {
     this.transport = transport;
+    this.isTelescopeReady = true;
+    this.transport.on("connected", () => { this.isTelescopeReady = true; });
     this.transport.on("ready", () => this.onReadyReceived());
     this.transport.on("busy", () => this.onBusyReceived());
     this.transport.on("disconnected", () => this.onDisconnected());
@@ -84,6 +87,19 @@ export class CommandQueue {
         resolve();
       });
     });
+  }
+
+  /**
+   * Immediately send a priority command bypassing the READY/BUSY queue.
+   * Used by interactive controls (alignment nudge, calibration jog, STOP GOTO).
+   * @param {string} cmd
+   * @returns {Promise<void>}
+   */
+  async sendPriority(cmd) {
+    if (!this.transport.connected) {
+      throw new Error("Impossibile inviare comando: telescopio non connesso.");
+    }
+    return this.transport.send(cmd);
   }
 
   /**

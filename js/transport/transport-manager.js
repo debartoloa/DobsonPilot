@@ -18,19 +18,19 @@ export class TransportManager {
     this.activeTransport = this.bleTransport;
     this.commandQueue = new CommandQueue(this.activeTransport);
 
-    this.bindTransportEvents(this.bleTransport, false, "BLE");
-    this.bindTransportEvents(this.wsTransport, false, "WiFi");
-    this.bindTransportEvents(this.mockTransport, true, "Mock");
+    this.bindTransportEvents(this.bleTransport, false, "BLE", "ble");
+    this.bindTransportEvents(this.wsTransport, false, "WiFi", "wifi");
+    this.bindTransportEvents(this.mockTransport, true, "Mock", "mock");
   }
 
-  bindTransportEvents(transport, isMock, label = "BLE") {
+  bindTransportEvents(transport, isMock, label = "BLE", transportType = "ble") {
     transport.on("connected", (info) => {
-      appState.updateConnection(true, info.deviceName, isMock, info.deviceId);
+      appState.updateConnection(true, info.deviceName, isMock, info.deviceId, transportType);
       appState.addLog("INFO", `Connesso a ${info.deviceName} (${label})`);
     });
 
     transport.on("disconnected", (info) => {
-      appState.updateConnection(false, "Disconnesso", isMock, null);
+      appState.updateConnection(false, "Disconnesso", isMock, null, null);
       appState.addLog("INFO", `Disconnesso da ${info.deviceName || "dispositivo"}`);
     });
 

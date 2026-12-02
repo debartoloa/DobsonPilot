@@ -443,20 +443,25 @@ export class CalendarView {
     let lat = appState.telescopeSettings.location?.lat || 45.4642;
     let lon = appState.telescopeSettings.location?.lon || 9.1900;
 
-    // 1. Try GPS
+    // 1. Try GPS only in secure context (HTTPS/localhost), with hard 3s timeout
+    let usedGps = false;
     try {
-      if ("geolocation" in navigator) {
-        const pos = await new Promise((resolve, reject) => {
-          navigator.geolocation.getCurrentPosition(resolve, reject, {
-            enableHighAccuracy: true,
-            timeout: 5000
-          });
-        });
+      if (typeof navigator !== "undefined" && "geolocation" in navigator && (typeof window === "undefined" || window.isSecureContext)) {
+        const pos = await Promise.race([
+          new Promise((resolve, reject) => {
+            navigator.geolocation.getCurrentPosition(resolve, reject, {
+              enableHighAccuracy: true,
+              timeout: 3000
+            });
+          }),
+          new Promise((_, reject) => setTimeout(() => reject(new Error("GPS timeout")), 3200))
+        ]);
         lat = pos.coords.latitude;
         lon = pos.coords.longitude;
+        usedGps = true;
       }
     } catch (e) {
-      console.warn("GPS failed, using fallback location:", e);
+      console.warn("GPS unavailable on HTTP or timed out, using saved location:", e);
     }
 
     // 2. Obtain current UTC time & date

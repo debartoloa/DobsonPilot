@@ -14,6 +14,7 @@ export const ICONS = {
   config: `<svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>`,
   about: `<svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4zm0 16v-2h12v2H6zm12-4H6v-2h12v2zm0-4h-5V4h5v8z"/><circle cx="12" cy="14" r="1.5"/><path d="M12 17v2"/></svg>`,
   ble: `<svg viewBox="0 0 24 24"><path d="M7 12l5 5V7l-5 5zm5-9.5v6.09L8.41 5 7 6.41 11.59 11 7 15.59 8.41 17 12 13.41V19.5l5.5-5.5L13.41 10 17.5 5.91 12 2.5z"/></svg>`,
+  wifi: `<svg viewBox="0 0 24 24"><path d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.5 16.4 10.7 16 12 16s2.5.4 3.5 1.1l1.4-1.4C15.5 14.6 13.8 14 12 14s-3.5.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.5 13 9.7 12.2 12 12.2s4.5.8 6.3 2.1l1.4-1.4C17.5 11.1 14.9 10 12 10s-5.5 1.1-7.7 2.9zM1.5 10.1l1.4 1.4C5.4 9.5 8.6 8.2 12 8.2s6.6 1.3 9.1 3.3l1.4-1.4C19.6 7.6 16 6 12 6S4.4 7.6 1.5 10.1z"/></svg>`,
   home: `<svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>`,
   back: `<svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>`
 };
@@ -252,8 +253,8 @@ export const Screens = {
       ${renderHeader("Config")}
       <div class="menu-list">
         <button class="menu-btn" data-route="config-bluetooth">
-          <div class="menu-btn-icon">${ICONS.ble}</div>
-          <div class="menu-btn-text">Bluetooth</div>
+          <div class="menu-btn-icon">${ICONS.wifi}</div>
+          <div class="menu-btn-text">WiFi &amp; Bluetooth</div>
         </button>
 
         <button class="menu-btn" data-route="config-telescope">
@@ -268,7 +269,7 @@ export const Screens = {
 
         <button class="menu-btn" data-route="debug">
           <div class="menu-btn-icon">⚙️</div>
-          <div class="menu-btn-text">Console Debug BLE</div>
+          <div class="menu-btn-text">Console Debug &amp; Log</div>
         </button>
       </div>
       ${renderFooterHome()}
@@ -393,10 +394,11 @@ export const Screens = {
       </div>
 
       <div class="config-card">
-        <div class="card-title">Piattaforme & Connessione</div>
+        <div class="card-title">Impostazioni WiFi AP (ESP32-S3)</div>
         <div class="card-description" style="margin-bottom: 0;">
-          • <strong>iPhone / iPad (Safari):</strong> Collegati alla rete WiFi <code>DobsonPilot-AP</code> (password <code>dobsonpilot</code>) e apri <code>http://192.168.4.1</code>.<br><br>
-          • <strong>Android & Desktop:</strong> Puoi usare sia il <strong>WiFi AP</strong> che <strong>Web Bluetooth</strong> (Chrome/Edge su HTTPS).
+          • <strong>SSID Access Point:</strong> <code>DobsonPilot-AP</code> (Password: <code>dobsonpilot</code>)<br>
+          • <strong>Indirizzo Web &amp; WebSocket:</strong> <code>http://192.168.4.1</code> (<code>/ws</code>)<br>
+          • <strong>Bluetooth LE:</strong> attivo in parallelo sull'ESP32-S3 per dispositivi Android/Desktop.
         </div>
         ${transportManager.isLocalWifiHosted() ? `
           <a href="/update" class="btn-sm btn-block" style="margin-top: 12px; text-align: center; text-decoration: none; display: block; line-height: 36px;">

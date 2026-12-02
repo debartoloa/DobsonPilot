@@ -12,6 +12,7 @@ class AppState {
     // Connection & Transport
     this.connected = false;
     this.isMock = false;
+    this.transportType = null; // "wifi" | "ble" | "mock" | null
     this.deviceName = "Disconnesso";
     this.deviceId = null;
 
@@ -138,11 +139,12 @@ class AppState {
     }
   }
 
-  updateConnection(connected, deviceName = "Disconnesso", isMock = false, deviceId = null) {
+  updateConnection(connected, deviceName = "Disconnesso", isMock = false, deviceId = null, transportType = null) {
     this.connected = connected;
     this.deviceName = deviceName;
     this.isMock = isMock;
     this.deviceId = deviceId;
+    this.transportType = connected ? (transportType || (isMock ? "mock" : "ble")) : null;
 
     if (!connected) {
       this.statusByte = 0;
@@ -156,7 +158,8 @@ class AppState {
     this.emit("connection_changed", {
       connected: this.connected,
       deviceName: this.deviceName,
-      isMock: this.isMock
+      isMock: this.isMock,
+      transportType: this.transportType
     });
     this.emit("status_changed", this.getStatusSummary());
   }
@@ -200,7 +203,8 @@ class AppState {
       dateSet: this.dateSet,
       locationSet: this.locationSet,
       phase, // 0 to 3
-      isMock: this.isMock
+      isMock: this.isMock,
+      transportType: this.transportType
     };
   }
 

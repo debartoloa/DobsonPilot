@@ -46,9 +46,9 @@ export class StatusBar {
             <option value="pt" ${curLang === "pt" ? "selected" : ""}>🇵🇹 PT</option>
           </select>
           <span class="tracking-badge" id="tracking-indicator" title="Inseguimento siderale">TRK</span>
-          <button class="ble-pill-btn" id="btn-ble-status" title="Stato / Connessione Bluetooth">
-            <svg class="ble-icon" viewBox="0 0 24 24" width="16" height="16">
-              <path fill="currentColor" d="M7 12l5 5V7l-5 5zm5-9.5v6.09L8.41 5 7 6.41 11.59 11 7 15.59 8.41 17 12 13.41V19.5l5.5-5.5L13.41 10 17.5 5.91 12 2.5z"/>
+          <button class="ble-pill-btn" id="btn-ble-status" title="Stato / Connessione Telescopio">
+            <svg class="ble-icon" id="conn-status-icon" viewBox="0 0 24 24" width="16" height="16">
+              <path fill="currentColor" d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.5 16.4 10.7 16 12 16s2.5.4 3.5 1.1l1.4-1.4C15.5 14.6 13.8 14 12 14s-3.5.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.5 13 9.7 12.2 12 12.2s4.5.8 6.3 2.1l1.4-1.4C17.5 11.1 14.9 10 12 10s-5.5 1.1-7.7 2.9zM1.5 10.1l1.4 1.4C5.4 9.5 8.6 8.2 12 8.2s6.6 1.3 9.1 3.3l1.4-1.4C19.6 7.6 16 6 12 6S4.4 7.6 1.5 10.1z"/>
             </svg>
             <span id="ble-status-text">OFF</span>
           </button>
@@ -86,12 +86,22 @@ export class StatusBar {
     const trkBadge = this.container.querySelector("#tracking-indicator");
     const bleText = this.container.querySelector("#ble-status-text");
     const bleBtn = this.container.querySelector("#btn-ble-status");
+    const connIcon = this.container.querySelector("#conn-status-icon");
+
+    const WIFI_PATH = '<path fill="currentColor" d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.5 16.4 10.7 16 12 16s2.5.4 3.5 1.1l1.4-1.4C15.5 14.6 13.8 14 12 14s-3.5.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.5 13 9.7 12.2 12 12.2s4.5.8 6.3 2.1l1.4-1.4C17.5 11.1 14.9 10 12 10s-5.5 1.1-7.7 2.9zM1.5 10.1l1.4 1.4C5.4 9.5 8.6 8.2 12 8.2s6.6 1.3 9.1 3.3l1.4-1.4C19.6 7.6 16 6 12 6S4.4 7.6 1.5 10.1z"/>';
+    const BLE_PATH = '<path fill="currentColor" d="M7 12l5 5V7l-5 5zm5-9.5v6.09L8.41 5 7 6.41 11.59 11 7 15.59 8.41 17 12 13.41V19.5l5.5-5.5L13.41 10 17.5 5.91 12 2.5z"/>';
+    const isWifiMode = summary.transportType === "wifi" || (!summary.connected && window.transportManager?.isLocalWifiHosted?.());
+    if (connIcon) {
+      connIcon.innerHTML = isWifiMode ? WIFI_PATH : BLE_PATH;
+    }
 
     // Phase 1: Connected
     if (summary.connected) {
       seg1.classList.add("active");
       bleBtn.classList.add("connected");
-      bleText.textContent = summary.isMock ? "MOCK" : "ON";
+      if (summary.isMock) bleText.textContent = "MOCK";
+      else if (summary.transportType === "wifi") bleText.textContent = "WIFI";
+      else bleText.textContent = "BLE";
     } else {
       seg1.classList.remove("active");
       bleBtn.classList.remove("connected");
