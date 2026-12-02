@@ -136,3 +136,16 @@ python -m http.server 8080
 - **Sito Ufficiale CosmoPilot**: [https://cosmo-pilot.com](https://cosmo-pilot.com)
 - **Firmware Open-Source ESP32**: [https://github.com/CosmoPilotProject/CosmoPilot_Firmware](https://github.com/CosmoPilotProject/CosmoPilot_Firmware)
 - **Effemeridi Astronomiche Offline**: Calcolate tramite [astronomy-engine](https://github.com/cosinekitty/astronomy) (MIT License).
+
+---
+
+## Firmware ESP32-S3 (`firmware/`)
+
+Il firmware GoTo/Push-To per **ESP32-S3** (profilo `DIY` predefinito + `PCB_V1_2`, WiFi Access Point `DobsonPilot-AP` + WebSocket `/ws` + Dual-OTA `/update` + Bus Seriale UART2 **Meade LX200 / `:DP...#`** + BLE parallelo) è organizzato nella sottocartella [`firmware/`](firmware/README.md).
+
+```bash
+cd firmware
+python scripts/sync_pwa.py    # Impacchetta la PWA compressa per SPIFFS
+pio run -e diy -t upload      # Flash firmware via USB
+pio run -e diy -t uploadfs    # Flash filesystem SPIFFS (PWA locale su 192.168.4.1)
+```

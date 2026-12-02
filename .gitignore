@@ -20,3 +20,11 @@ desktop.ini
 *.swp
 *.swo
 *~
+
+# ESP32-S3 Firmware build artifacts
+firmware/.pio/
+firmware/build/
+firmware/data/
+firmware/managed_components/
+firmware/sdkconfig.*
+!firmware/sdkconfig.defaults

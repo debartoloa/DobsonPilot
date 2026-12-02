@@ -1,0 +1,9 @@
+.pio/
+build/
+sdkconfig.*
+!sdkconfig.defaults
+managed_components/
+data/
+*.log
+.DS_Store
+Thumbs.db
