@@ -2,6 +2,11 @@
 
 Tutte le modifiche rilevanti a **Dobson Pilot** sono documentate in questo file secondo il formato [Keep a Changelog](https://keepachangelog.com/it/1.0.0/) e il [Semantic Versioning](https://semver.org/).
 
+## [1.2.1] - 2026-12-02
+
+### Added
+- Pannello diagnostica **Bus Seriale UART (LX200)** nella schermata di connessione quando ospitata su ESP32-S3 AP (stato FSM, ultimo comando ricevuto, contatori pacchetti validi/malformati, pin/baud).
+
 ## [1.2.0] - 2026-12-02
 
 ### Added

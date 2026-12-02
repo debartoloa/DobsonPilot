@@ -342,8 +342,11 @@ class DobsonApp {
         const info = await res.json();
         if (info.fw_version) {
           appState.telescopeSettings.firmwareVersion = `v${info.fw_version} (${info.hw_profile || "ESP32-S3"})`;
-          appState.emit("telescope_settings_updated", appState.telescopeSettings);
         }
+        if (info.uart) {
+          appState.telescopeSettings.uartDiag = info.uart;
+        }
+        appState.emit("telescope_settings_updated", appState.telescopeSettings);
       }
     } catch (e) {
       // Optional endpoint when hosted outside ESP32-S3

@@ -405,6 +405,25 @@ export const Screens = {
         ` : ""}
       </div>
 
+      ${transportManager.isLocalWifiHosted() ? `
+      <div class="config-card">
+        <div class="card-title">
+          <span>Bus Seriale UART (LX200)</span>
+          <strong style="color: ${appState.telescopeSettings.uartDiag?.state === 'ERROR' ? 'var(--danger-color)' : 'var(--gold-highlight)'}">
+            ${appState.telescopeSettings.uartDiag?.state || "IDLE"}
+          </strong>
+        </div>
+        <div class="card-description" id="uart-diag-body" style="margin-bottom: 10px;">
+          ${appState.telescopeSettings.uartDiag ? `
+            Baud: <strong>${appState.telescopeSettings.uartDiag.baud} 8N1</strong> (TX GPIO${appState.telescopeSettings.uartDiag.tx} / RX GPIO${appState.telescopeSettings.uartDiag.rx})<br>
+            Ultimo comando: <code>${appState.telescopeSettings.uartDiag.last_cmd}</code><br>
+            Pacchetti validi: <strong>${appState.telescopeSettings.uartDiag.valid}</strong> · Malformati: <strong>${appState.telescopeSettings.uartDiag.malformed}</strong> (Err: ${appState.telescopeSettings.uartDiag.error})
+          ` : "Caricamento diagnostica UART..."}
+        </div>
+        <button class="btn-sm btn-block" id="btn-refresh-uart">Aggiorna Diagnostica UART</button>
+      </div>
+      ` : ""}
+
       <div class="config-card">
         <div class="card-title">Console & Diagnostica</div>
         <button class="btn-sm btn-block" data-route="debug">
@@ -455,6 +474,18 @@ export const Screens = {
           btnScan.textContent = "Start Scan (Web Bluetooth)";
           showConnError(`Errore Bluetooth: ${err.message}`);
         }
+      });
+    }
+
+    const btnRefreshUart = el.querySelector("#btn-refresh-uart");
+    if (btnRefreshUart) {
+      btnRefreshUart.addEventListener("click", async () => {
+        btnRefreshUart.disabled = true;
+        btnRefreshUart.textContent = "Aggiornamento...";
+        if (window.dobsonApp?.loadFirmwareInfo) {
+          await window.dobsonApp.loadFirmwareInfo();
+        }
+        window.router.render();
       });
     }
 
