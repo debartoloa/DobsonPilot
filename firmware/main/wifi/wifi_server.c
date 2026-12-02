@@ -521,6 +521,7 @@ static esp_err_t static_file_handler(httpd_req_t *req)
             }
             if (!found_mapped)
             {
+                ESP_LOGW(TAG, "HTTP 404: %s", clean_uri);
                 httpd_resp_send_err(req, HTTPD_404_NOT_FOUND, "File not found");
                 return ESP_FAIL;
             }
@@ -530,6 +531,7 @@ static esp_err_t static_file_handler(httpd_req_t *req)
     FILE *f = fopen(filepath, "rb");
     if (!f)
     {
+        ESP_LOGE(TAG, "HTTP 500 cannot open: %s", filepath);
         httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "Cannot open file");
         return ESP_FAIL;
     }
@@ -540,18 +542,29 @@ static esp_err_t static_file_handler(httpd_req_t *req)
         httpd_resp_set_hdr(req, "Content-Encoding", "gzip");
     }
     httpd_resp_set_hdr(req, "Cache-Control", "no-cache");
+    httpd_resp_set_hdr(req, "Access-Control-Allow-Origin", "*");
+    httpd_resp_set_hdr(req, "Connection", "close");
 
-    char chunk[1024];
+    char *chunk = malloc(4096);
+    if (!chunk)
+    {
+        fclose(f);
+        httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "OOM");
+        return ESP_FAIL;
+    }
     size_t read_bytes;
-    while ((read_bytes = fread(chunk, 1, sizeof(chunk), f)) > 0)
+    while ((read_bytes = fread(chunk, 1, 4096, f)) > 0)
     {
         if (httpd_resp_send_chunk(req, chunk, read_bytes) != ESP_OK)
         {
+            ESP_LOGW(TAG, "HTTP send interrupted: %s", clean_uri);
+            free(chunk);
             fclose(f);
             httpd_resp_sendstr_chunk(req, NULL);
             return ESP_FAIL;
         }
     }
+    free(chunk);
     fclose(f);
     return httpd_resp_send_chunk(req, NULL, 0);
 }
