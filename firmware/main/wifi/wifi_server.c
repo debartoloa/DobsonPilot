@@ -451,8 +451,8 @@ static const char *get_mime_type(const char *path)
 {
     if (strstr(path, ".html")) return "text/html; charset=utf-8";
     if (strstr(path, ".css"))  return "text/css; charset=utf-8";
-    if (strstr(path, ".js"))   return "application/javascript; charset=utf-8";
     if (strstr(path, ".json")) return "application/json; charset=utf-8";
+    if (strstr(path, ".js"))   return "application/javascript; charset=utf-8";
     if (strstr(path, ".svg"))  return "image/svg+xml";
     if (strstr(path, ".png"))  return "image/png";
     if (strstr(path, ".webmanifest")) return "application/manifest+json";
@@ -599,6 +599,8 @@ static esp_err_t mount_spiffs(void)
 static esp_err_t start_http_server(void)
 {
     httpd_config_t config = HTTPD_DEFAULT_CONFIG();
+    config.stack_size = 8192;
+    config.max_open_sockets = 7;
     config.uri_match_fn = httpd_uri_match_wildcard;
     config.max_uri_handlers = 8;
     config.close_fn = ws_close_fn;
