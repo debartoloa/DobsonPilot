@@ -139,6 +139,10 @@ static void ws_remove_fd(int fd)
     remaining = ws_count_locked();
     portEXIT_CRITICAL(&s_ws_lock);
 
+    if (was_present)
+    {
+        ESP_LOGI(TAG, "WebSocket client closed (fd=%d, remaining=%d)", fd, remaining);
+    }
     if (was_present && remaining == 0)
     {
         if (!global_ble_is_connected)
@@ -292,6 +296,7 @@ static esp_err_t api_info_handler(httpd_req_t *req)
 
     httpd_resp_set_type(req, "application/json");
     httpd_resp_set_hdr(req, "Cache-Control", "no-store");
+    httpd_resp_set_hdr(req, "Connection", "close");
     return httpd_resp_sendstr(req, json);
 }
 
@@ -618,7 +623,7 @@ static esp_err_t start_http_server(void)
     config.uri_match_fn = httpd_uri_match_wildcard;
     config.max_uri_handlers = 8;
     config.close_fn = ws_close_fn;
-    config.lru_purge_enable = true;
+    config.lru_purge_enable = false;
 
     esp_err_t ret = httpd_start(&s_httpd, &config);
     if (ret != ESP_OK)

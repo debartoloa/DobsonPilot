@@ -13,6 +13,8 @@ export class WsTransport extends Transport {
     this.ws = null;
     this.wakeLock = null;
     this.wsUrl = null;
+    this._manualDisconnect = false;
+    this._reconnectTimer = null;
   }
 
   static getDefaultUrl() {
@@ -31,6 +33,11 @@ export class WsTransport extends Transport {
 
     const url = customUrl || WsTransport.getDefaultUrl();
     this.wsUrl = url;
+    this._manualDisconnect = false;
+    if (this._reconnectTimer) {
+      clearTimeout(this._reconnectTimer);
+      this._reconnectTimer = null;
+    }
 
     if (this.ws) {
       try {
@@ -83,6 +90,14 @@ export class WsTransport extends Transport {
           reject(new Error(`Connessione WebSocket chiusa (${url}).`));
         } else if (wasConnected) {
           this.emit("disconnected", { deviceName: this.deviceName || "DobsonPilot WiFi AP" });
+          if (!this._manualDisconnect && !this._reconnectTimer) {
+            this._reconnectTimer = setTimeout(() => {
+              this._reconnectTimer = null;
+              if (!this._manualDisconnect && !this.isConnected) {
+                this.connect(this.wsUrl).catch(() => {});
+              }
+            }, 1500);
+          }
         }
       };
 
@@ -117,6 +132,11 @@ export class WsTransport extends Transport {
   }
 
   async disconnect() {
+    this._manualDisconnect = true;
+    if (this._reconnectTimer) {
+      clearTimeout(this._reconnectTimer);
+      this._reconnectTimer = null;
+    }
     this.releaseScreenWakeLock();
     if (this.ws) {
       const ws = this.ws;
