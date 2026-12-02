@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DobsonPilot — ESP32-S3 Web Flasher</title>
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <style>
+    :root {
+      --bg: #060b16;
+      --card: #0f172a;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --gold-hi: #fbbf24;
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: radial-gradient(circle at top, #0f1d38 0%, var(--bg) 60%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: var(--gold-hi);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.6rem;
+    }
+    .sub {
+      color: var(--muted);
+      margin: 0 0 22px;
+      line-height: 1.5;
+      font-size: 0.95rem;
+    }
+    .card {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      color: var(--gold-hi);
+    }
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .card ol, .card ul {
+      padding-left: 20px;
+      margin: 8px 0 0;
+    }
+    code {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+    }
+    .flash-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0 4px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), #d97706);
+      color: #060b16;
+      border: 0;
+      border-radius: 12px;
+      padding: 14px 24px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+    }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .btn-sec {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .btn-sec:hover { border-color: var(--gold); color: var(--gold-hi); }
+    .note {
+      font-size: 0.82rem;
+      color: #fca5a5;
+      text-align: center;
+    }
+    .back {
+      display: inline-block;
+      margin-top: 8px;
+      color: #93c5fd;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">FW v0.2.0 · ESP32-S3 · Profilo DIY</span>
+    <h1>DobsonPilot Web Flasher</h1>
+    <p class="sub">
+      Installa il firmware completo (Bootloader + Partizioni Dual-OTA + Firmware + PWA locale in SPIFFS) direttamente dal browser via USB, senza installare nulla sul PC.
+    </p>
+
+    <div class="card">
+      <h2>1. Flash Diretto via USB (1 Clic)</h2>
+      <p>Collega l'<strong>ESP32-S3</strong> al PC con un cavo USB dati usando <strong>Google Chrome</strong> o <strong>Microsoft Edge</strong>, poi premi il pulsante qui sotto:</p>
+      <div class="flash-area">
+        <esp-web-install-button manifest="./manifest-diy.json">
+          <button slot="activate" class="btn-primary">Installa Firmware DobsonPilot (DIY v0.2.0)</button>
+          <span slot="unsupported" class="note">Browser non supportato: apri questa pagina con Google Chrome o Microsoft Edge su PC.</span>
+          <span slot="not-allowed" class="note">Web Serial richiede HTTPS (apri da GitHub Pages).</span>
+        </esp-web-install-button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Download Binari Manuali (ESP32 Web Flasher / OTA)</h2>
+      <p>Se preferisci usare <strong>esptool / ESP32 Web Flasher</strong> manualmente oppure l'aggiornamento <strong>OTA WiFi</strong>:</p>
+      <div class="btn-row">
+        <a class="btn-sec" href="../firmware/releases/dobsonpilot-diy-merged.bin" download>
+          Scarica Merged (.bin)<br><small>Flash a offset 0x0</small>
+        </a>
+        <a class="btn-sec" href="../firmware/releases/dobsonpilot-diy-ota.bin" download>
+          Scarica OTA (.bin)<br><small>Per /update via WiFi</small>
+        </a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Dopo il Flash (Connessione iPhone / WiFi)</h2>
+      <ol>
+        <li>Collega lo smartphone alla rete WiFi <code>DobsonPilot-AP</code> (password: <code>dobsonpilot</code>).</li>
+        <li>Apri Safari e vai su <code>http://192.168.4.1</code> (puoi anche aggiungerla alla Home).</li>
+        <li>I futuri aggiornamenti firmware potrai farli via WiFi su <code>http://192.168.4.1/update</code>.</li>
+        <li>Bus seriale esterno UART2 LX200 attivo su <code>TX=GPIO15</code>, <code>RX=GPIO16</code> (<code>9600 8N1</code>).</li>
+      </ol>
+    </div>
+
+    <a class="back" href="../">&larr; Torna alla PWA DobsonPilot</a>
+  </div>
+</body>
+</html>

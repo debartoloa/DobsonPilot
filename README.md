@@ -2,6 +2,14 @@
 
 **Dobson Pilot** è una Progressive Web App (PWA) sperimentale **Open-Source** (rilasciata sotto licenza **MIT**), sviluppata **esclusivamente a scopo di test, studio e sperimentazione in ambito iOS** (tramite Web Bluetooth / browser Bluefy) per il controllo di telescopi Dobson motorizzati fai-da-te basati su microcontrollore **ESP32-S3** (2 motori stepper NEMA17 e driver TMC2209).
 
+> [!TIP]
+> ### ⚡ Flash Rapido Firmware ESP32-S3 (`v0.2.0` — Profilo DIY)
+> - 🌐 **ESP32 Web Flasher (1 Clic da Chrome/Edge):** [https://debartoloa.github.io/DobsonPilot/flasher/](https://debartoloa.github.io/DobsonPilot/flasher/)
+> - 📦 **Cartella Binari Pronti al Flash:** [`firmware/releases/`](firmware/releases/)
+>   - `dobsonpilot-diy-merged.bin` → **1 solo file** da flashare a offset **`0x0`** (include Bootloader + Partizioni Dual-OTA + Firmware `v0.2.0` + PWA in SPIFFS).
+>   - `dobsonpilot-diy-ota.bin` → file per aggiornamenti **OTA WiFi** su `http://192.168.4.1/update`.
+> - 📶 Dopo il flash: collega l'iPhone al WiFi **`DobsonPilot-AP`** (password `dobsonpilot`) e apri **`http://192.168.4.1`** in Safari.
+
 ---
 
 ## ⚠️ Disclaimer Importante & Progetto Ufficiale

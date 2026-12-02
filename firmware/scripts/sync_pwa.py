@@ -7,7 +7,7 @@ FW_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
 PWA_SRC = os.path.abspath(os.path.join(FW_DIR, ".."))
 DATA_DST = os.path.join(FW_DIR, "data")
 
-SKIP_DIRS = {".git", "node_modules", "test", "docs", ".github", "firmware"}
+SKIP_DIRS = {".git", "node_modules", "test", "docs", ".github", "firmware", "flasher"}
 SKIP_FILES = {"package.json", "package-lock.json", ".gitignore", "README.md", "CHANGELOG.md", "astronomy.browser.min.js"}
 GZIP_EXTS = {".html", ".css", ".js", ".json", ".svg"}
 MAX_SPIFFS_PATH = 30  # mkspiffs default SPIFFS_OBJ_NAME_LEN is 32 (31 chars + NUL)
