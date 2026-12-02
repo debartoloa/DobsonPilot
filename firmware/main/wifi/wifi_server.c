@@ -243,6 +243,7 @@ static esp_err_t ws_handler(httpd_req_t *req)
             buf[ws_pkt.len] = '\0';
             if (ws_pkt.type == HTTPD_WS_TYPE_TEXT || ws_pkt.type == HTTPD_WS_TYPE_BINARY)
             {
+                ESP_LOGI(TAG, "WS RX (%u B): %.*s", (unsigned)ws_pkt.len, (int)ws_pkt.len, (char *)buf);
                 mobile_app_command_receive(buf, ws_pkt.len);
             }
             else if (ws_pkt.type == HTTPD_WS_TYPE_CLOSE)

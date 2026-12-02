@@ -314,6 +314,13 @@ class DobsonApp {
     // Initial navigation
     this.router.navigate("home");
 
+    // Auto-refresh Home / Connection screens when connection state changes
+    appState.on("connection_changed", () => {
+      if (this.router && (this.router.currentRoute === "home" || this.router.currentRoute === "config-bluetooth")) {
+        this.router.render();
+      }
+    });
+
     // 5. Check first run onboarding
     this.checkOnboarding();
 

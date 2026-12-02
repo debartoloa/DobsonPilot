@@ -56,16 +56,16 @@ export const Screens = {
     const decStr = `${decSign}${pad(dec.deg)}° ${pad(dec.min)}' ${pad(dec.sec)}"`;
 
     const connLabel = status.connected
-      ? (status.isMock ? "Simulatore Mock" : "BLE Connesso")
+      ? (status.isMock ? "Simulatore Mock" : "Connesso")
       : "Non Connesso";
 
     el.innerHTML = `
       <div class="cockpit-top-brand">
         <div>
           <h1 class="home-logo-title cockpit-title">${APP_NAME}</h1>
-          <div class="cockpit-subtitle">Observatory Cockpit • iOS WebBLE</div>
+          <div class="cockpit-subtitle">Observatory Cockpit • WiFi AP</div>
         </div>
-        <button class="cockpit-ble-chip ${status.connected ? "is-online" : ""}" data-route="config-bluetooth" title="Impostazioni Bluetooth">
+        <button class="cockpit-ble-chip ${status.connected ? "is-online" : ""}" data-route="config-bluetooth" title="Stato Connessione">
           <span class="chip-dot"></span>
           <span>${connLabel}</span>
         </button>
@@ -99,7 +99,7 @@ export const Screens = {
           </div>
 
           <div class="cockpit-readiness-row">
-            <span class="ready-badge ${status.connected ? "ok" : ""}">BLE</span>
+            <span class="ready-badge ${status.connected ? "ok" : ""}">CONN</span>
             <span class="ready-badge ${status.synced ? "ok" : ""}">SYNC</span>
             <span class="ready-badge ${status.aligned ? "ok" : ""}">ALIGN</span>
             <span class="ready-badge ${status.tracking ? "trk" : ""}">TRK ${status.tracking ? "ON" : "OFF"}</span>
@@ -357,19 +357,19 @@ export const Screens = {
     const status = appState.getStatusSummary();
 
     el.innerHTML = `
-      ${renderHeader("Bluetooth Setup")}
+      ${renderHeader("Connessione")}
 
       <div class="config-card">
         <div class="card-title">
           <span>Stato Connessione:</span>
           <strong style="color: ${status.connected ? 'var(--gold-highlight)' : 'var(--danger-color)'}">
-            ${status.connected ? (status.isMock ? 'Simulatore Mock Attivo' : 'Connesso') : 'Disconnesso'}
+            ${status.connected ? (status.isMock ? 'Simulatore Mock Attivo' : 'Connesso') : 'Non Connesso'}
           </strong>
         </div>
         <div class="card-description">
           ${status.connected 
             ? `Dispositivo: <strong>${appState.deviceName}</strong><br>Handshake READY/BUSY attivo.` 
-            : 'Nessun telescopio connesso. Avvia la scansione Web Bluetooth oppure attiva il simulatore Mock.'}
+            : 'Nessun telescopio connesso. Connettiti via WiFi AP, Web Bluetooth oppure attiva il simulatore Mock.'}
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 10px;">

@@ -21,9 +21,9 @@ export class StatusBar {
     this.container.innerHTML = `
       <div class="status-bar-wrapper">
         <div class="status-phases">
-          <div class="phase-segment phase-1" title="Fase 1: Bluetooth Connesso">
+          <div class="phase-segment phase-1" title="Fase 1: Connesso">
             <span class="phase-dot"></span>
-            <span class="phase-label">BLE</span>
+            <span class="phase-label">CONN</span>
           </div>
           <div class="phase-connector connector-1"></div>
           <div class="phase-segment phase-2" title="Fase 2: Ora/Data/Pos Sincronizzati">
