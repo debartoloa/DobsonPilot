@@ -1,6 +1,6 @@
 /**
  * Dobson Pilot - Astronomy Quiz Game
- * Replicating CosmoPilot Game:
+ * Replicating DobsonPilot Game:
  * - Automatically slews telescope to a random visible object (no confirmation, no Stop GoTo)
  * - Initial score: 50 points
  * - +10 correct answer, +2 extra bonus every 3 consecutive correct streak

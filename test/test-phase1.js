@@ -45,7 +45,7 @@ async function runTests() {
   console.log("==========================================\n");
 
   // 1. Declination sign convention
-  console.log("1. Test Formattazione Declinazione (Convenzione CosmoPilot):");
+  console.log("1. Test Formattazione Declinazione (Convenzione DobsonPilot):");
   assertEquals(formatDecParts(-5, 23, 28), "-5 23 28", "Gradi negativi (-5° 23' 28\" -> -5 23 28)");
   assertEquals(formatDecParts(0, 30, 0, true), "0 -30 0", "Gradi zero con minuti negativi (-0° 30' 00\" -> 0 -30 0)");
   assertEquals(formatDecParts(0, 0, 45, true), "0 0 -45", "Gradi e minuti zero con secondi negativi (-0° 00' 45\" -> 0 0 -45)");

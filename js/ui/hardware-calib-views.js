@@ -1,6 +1,6 @@
 /**
  * Dobson Pilot - Hardware Calibrations Module
- * Implements the 6 hardware calibration workflows conforming to CosmoPilot firmware:
+ * Implements the 6 hardware calibration workflows conforming to DobsonPilot firmware:
  * 1. Joystick Calib (Idle deadband & 10s Max movement)
  * 2. Directions (Interactive wizard with raw DIR_CALIB_RESULT & NEXT)
  * 3. Gear Ratio (AZ & ALT 1-100 or 1-200)

@@ -168,11 +168,11 @@ const UI_PHRASES = {
   },
 
   // About Screen
-  "Client open-source non ufficiale compatibile con CosmoPilot ESP32-S3 (ESP32-S3 con 2 motori NEMA17 e driver TMC2209), realizzato": {
-    en: "Unofficial open-source client compatible with CosmoPilot ESP32-S3 (ESP32-S3 with 2x NEMA17 motors and TMC2209 drivers), created",
-    es: "Cliente open-source no oficial compatible con CosmoPilot ESP32-S3 (ESP32-S3 con 2 motores NEMA17 y drivers TMC2209), desarrollado",
-    fr: "Client open-source non officiel compatible avec CosmoPilot ESP32-S3 (ESP32-S3 avec 2 moteurs NEMA17 et drivers TMC2209), réalisé",
-    pt: "Cliente open-source não oficial compatível com CosmoPilot ESP32-S3 (ESP32-S3 com 2 motores NEMA17 e drivers TMC2209), desenvolvido"
+  "Client open-source non ufficiale compatibile con DobsonPilot ESP32-S3 (ESP32-S3 con 2 motori NEMA17 e driver TMC2209), realizzato": {
+    en: "Unofficial open-source client compatible with DobsonPilot ESP32-S3 (ESP32-S3 with 2x NEMA17 motors and TMC2209 drivers), created",
+    es: "Cliente open-source no oficial compatible con DobsonPilot ESP32-S3 (ESP32-S3 con 2 motores NEMA17 y drivers TMC2209), desarrollado",
+    fr: "Client open-source non officiel compatible avec DobsonPilot ESP32-S3 (ESP32-S3 avec 2 moteurs NEMA17 et drivers TMC2209), réalisé",
+    pt: "Cliente open-source não oficial compatível com DobsonPilot ESP32-S3 (ESP32-S3 com 2 motores NEMA17 e drivers TMC2209), desenvolvido"
   },
   "esclusivamente a scopo di test e sperimentazione in ambito iOS": {
     en: "exclusively for testing and experimentation on iOS",
@@ -186,11 +186,11 @@ const UI_PHRASES = {
     fr: "Pour une utilisation officielle, un support complet et l'écosystème original, veuillez consulter le site et l'application officielle",
     pt: "Para uso oficial, suporte completo e o ecossistema original, consulte o site e o aplicativo oficial"
   },
-  "🌐 Sito Ufficiale CosmoPilot (cosmo-pilot.com)": {
-    en: "🌐 Official CosmoPilot Website (cosmo-pilot.com)",
-    es: "🌐 Sitio Oficial CosmoPilot (cosmo-pilot.com)",
-    fr: "🌐 Site Officiel CosmoPilot (cosmo-pilot.com)",
-    pt: "🌐 Site Oficial CosmoPilot (cosmo-pilot.com)"
+  "Repository DobsonPilot (GitHub)": {
+    en: "DobsonPilot Repository (GitHub)",
+    es: "Repositorio DobsonPilot (GitHub)",
+    fr: "Dépôt DobsonPilot (GitHub)",
+    pt: "Repositório DobsonPilot (GitHub)"
   },
   "Repository Firmware Open-Source (GitHub)": {
     en: "Open-Source Firmware Repository (GitHub)",

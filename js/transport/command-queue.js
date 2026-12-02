@@ -1,6 +1,6 @@
 /**
  * Dobson Pilot - Command Queue & Handshake Manager
- * Enforces strict READY/BUSY handshake with CosmoPilot firmware.
+ * Enforces strict READY/BUSY handshake with DobsonPilot firmware.
  * Routes priority commands immediately (STOP GOTO, keepalive, directions)
  * and serializes top-level commands, awaiting 'READY' notification before proceeding.
  */

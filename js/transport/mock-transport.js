@@ -1,6 +1,6 @@
 /**
  * Dobson Pilot - Mock BLE Transport (Firmware Simulator)
- * Fully simulates CosmoPilot ESP32-S3 DIY v2.0 firmware responses in memory.
+ * Fully simulates DobsonPilot ESP32-S3 DIY v2.0 firmware responses in memory.
  * Enables 100% test coverage and offline UI testing without physical telescope.
  */
 
@@ -10,7 +10,7 @@ import { ProtocolParser } from "./protocol.js";
 export class MockTransport extends Transport {
   constructor() {
     super();
-    this.deviceName = "CosmoPilot Telescope (MOCK)";
+    this.deviceName = "DobsonPilot Telescope (MOCK)";
     this.isReady = true;
     this.statusTimer = null;
     this.readyTimer = null;

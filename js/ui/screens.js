@@ -522,18 +522,12 @@ export const Screens = {
         <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
           Versione ${APP_VERSION} (Licenza MIT)
         </p>
-        <p style="font-size: 14px; line-height: 1.6; color: var(--gold-text); margin-bottom: 12px;">
-          ${APP_CREDITS} (ESP32-S3 con 2 motori NEMA17 e driver TMC2209), realizzato <strong>esclusivamente a scopo di test e sperimentazione in ambito iOS</strong>.
-        </p>
-        <p style="font-size: 13px; line-height: 1.55; color: var(--text-muted); margin-bottom: 16px;">
-          Per l'utilizzo ufficiale, il supporto completo e l'ecosistema originale si rimanda al sito e all'applicazione ufficiale <strong>CosmoPilot</strong>.
+        <p style="font-size: 14px; line-height: 1.6; color: var(--gold-text); margin-bottom: 16px;">
+          ${APP_CREDITS} (2 motori stepper NEMA17, driver TMC2209, WiFi AP, Dual-OTA, BLE e bus seriale UART2 LX200).
         </p>
         <div style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
-          <a href="https://cosmo-pilot.com" target="_blank" rel="noopener" class="btn-gold btn-block" style="text-decoration: none;">
-            🌐 Sito Ufficiale CosmoPilot (cosmo-pilot.com)
-          </a>
-          <a href="${GITHUB_REPO}" target="_blank" rel="noopener" class="btn-sm btn-block" style="text-decoration: none;">
-            Repository Firmware Open-Source (GitHub)
+          <a href="${GITHUB_REPO}" target="_blank" rel="noopener" class="btn-gold btn-block" style="text-decoration: none;">
+            Repository DobsonPilot (GitHub)
           </a>
         </div>
       </div>

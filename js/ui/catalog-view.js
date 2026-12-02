@@ -1,6 +1,6 @@
 /**
  * Dobson Pilot - Astronomical Catalog & Filtering Engine
- * High-fidelity replica of CosmoPilot Catalog:
+ * High-fidelity replica of DobsonPilot Catalog:
  * - Sub-catalogs: Solar System, Stars, Galaxies, Nebulae, Messier (M1-M110), Custom
  * - Search bar with filter dropdown arrow
  * - Centering shortcuts: Scope Joystick & App Joystick

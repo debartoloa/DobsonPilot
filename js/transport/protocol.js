@@ -1,13 +1,13 @@
 /**
  * Dobson Pilot - Protocol Handler
  * Serializer for ESP32 commands and parser for incoming BLE notifications.
- * Strictly adheres to CosmoPilot ESP32-S3 DIY v2.0 firmware specifications.
+ * Strictly adheres to DobsonPilot ESP32-S3 DIY v2.0 firmware specifications.
  */
 
 import { BLE_CONFIG } from "../config.js";
 
 /**
- * Format Declination according to CosmoPilot firmware convention:
+ * Format Declination according to DobsonPilot firmware convention:
  * The negative sign must reside on the first non-zero component!
  * E.g. -5° 23' 28" -> "-5 23 28"
  *      -0° 30' 00" -> "0 -30 0"

@@ -28,7 +28,7 @@ Tutte le modifiche rilevanti a **Dobson Pilot** sono documentate in questo file 
 ## [1.0.0] - 2026-11-15
 
 ### Added
-- Client PWA open-source (Licenza MIT) senza build step in Vanilla HTML5, CSS3 e JavaScript ES6+ (`type="module"`), progettato per test WebBLE su iOS (*Bluefy*) con firmware CosmoPilot ESP32-S3.
+- Client PWA open-source (Licenza MIT) senza build step in Vanilla HTML5, CSS3 e JavaScript ES6+ (`type="module"`), progettato per test WebBLE su iOS (*Bluefy*) con firmware DobsonPilot ESP32-S3.
 - Barra di stato a 3 fasi (`BLE`, `SYNC`, `ALIGN`), indicatore inseguimento siderale (`TRK`) e selettore rapido lingua in testata.
 - Supporto Web Bluetooth (`ble-transport.js`), simulatore offline (`mock-transport.js`) e coda comandi serializzata con handshake `READY`/`BUSY` (`command-queue.js`).
 - Funzionalità complete di puntamento GoTo: Cataloghi offline (*Sistema Solare*, *Messier M1–M110*, *Stelle*, *Galassie*, *Nebulose*, *Oggetti Personalizzati*), *Random Target*, *Manual GoTo*, *Observing Tours* e *Astronomy Quiz Game*.

@@ -5,7 +5,7 @@ Questo documento raccoglie le idee e gli interventi pianificati per migliorare l
 ---
 
 ## 1. Migliorie Firmware (ESP32-S3)
-*(Interventi lato [CosmoPilot_Firmware](https://github.com/CosmoPilotProject/CosmoPilot_Firmware))*
+*(Interventi lato [`firmware/`](../firmware/README.md) ESP32-S3)*
 
 - [ ] **Inseguimento a Velocità Continua (Continuous Velocity Tracking)**
   - Sostituire l'attuale logica discreta (*calcola delta ogni `Tracking Interval` → muovi → ferma*) con un calcolo continuo delle velocità angolari istantanee $\dot{Az}(t)$ e $\dot{Alt}(t)$.

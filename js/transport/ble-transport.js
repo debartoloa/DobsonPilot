@@ -1,6 +1,6 @@
 /**
  * Dobson Pilot - Web Bluetooth Transport
- * Directly communicates with CosmoPilot ESP32-S3 via GATT Service 0x00FF / Char 0xFF01.
+ * Directly communicates with DobsonPilot ESP32-S3 via GATT Service 0x00FF / Char 0xFF01.
  * Supports Chrome (Android/Desktop) and Bluefy (iOS/iPadOS).
  */
 
@@ -50,7 +50,7 @@ export class BleTransport extends Transport {
       });
 
       this.device = device;
-      this.deviceName = device.name || "CosmoPilot Telescope";
+      this.deviceName = device.name || "DobsonPilot Telescope";
       if (device.id && typeof localStorage !== "undefined") {
         localStorage.setItem("dobson_pilot_last_ble_id", device.id);
         this.lastConnectedDeviceId = device.id;
@@ -80,7 +80,7 @@ export class BleTransport extends Transport {
 
       if (match) {
         this.device = match;
-        this.deviceName = match.name || "CosmoPilot Telescope";
+        this.deviceName = match.name || "DobsonPilot Telescope";
         await this.connectGatt();
         return true;
       }

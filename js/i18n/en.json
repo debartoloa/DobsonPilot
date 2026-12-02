@@ -1,7 +1,7 @@
 {
   "app_name": "Dobson Pilot",
   "tagline": "Open-source PWA for motorized Dobsonian telescopes",
-  "client_compat": "Unofficial client compatible with CosmoPilot v2.0",
+  "client_compat": "Open-source DobsonPilot ESP32-S3 controller",
   "back": "Back",
   "home": "Home",
   "cancel": "Cancel",

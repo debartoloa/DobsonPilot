@@ -1,6 +1,6 @@
 /**
  * Dobson Pilot - Solar System GoTo View Component
- * Supports all 9 CosmoPilot firmware solar system bodies:
+ * Supports all 9 DobsonPilot firmware solar system bodies:
  * Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune, Moon, Sun.
  * Features 'Check visibility' hardware query (CMD SOLAR_OBJ_STATUS),
  * local ephemerides (altitude, magnitude), GoTo execution, and

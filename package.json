@@ -1,7 +1,7 @@
 {
   "name": "dobson-pilot",
   "version": "1.0.0",
-  "description": "Open-Source PWA for motorized Dobsonian telescopes (CosmoPilot ESP32 compatible)",
+  "description": "Open-Source PWA & ESP32-S3 Firmware for motorized Dobsonian telescopes",
   "main": "js/app.js",
   "scripts": {
     "test": "node test/test-phase1.js && node test/test-phase2.js && node test/test-phase3.js && node test/test-phase4.js && node test/test-phase5.js && node test/test-phase6.js && node test/test-phase7.js && node test/test-phase8.js && node test/test-phase9.js && node test/test-phase10.js",

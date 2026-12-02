@@ -1,6 +1,6 @@
 # DobsonPilot Firmware (ESP32-S3)
 
-Firmware GoTo/Push-To per telescopi Dobson motorizzati su **ESP32-S3** (derivato da CosmoPilot Firmware), con supporto **WiFi Access Point + WebSocket + Dual-OTA + BLE** parallelo e profilo hardware **DIY** predefinito.
+Firmware GoTo/Push-To per telescopi Dobson motorizzati su **ESP32-S3**, con supporto **WiFi Access Point + WebSocket + Dual-OTA + Bus UART2 LX200 + BLE** parallelo e profilo hardware **DIY** predefinito.
 
 ## Funzionalità principali
 - **WiFi Access Point (`DobsonPilot-AP`)**:

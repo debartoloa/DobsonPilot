@@ -3,7 +3,7 @@
  * Powered by astronomy-engine (MIT).
  * Computes:
  * - RA/Dec (Equator of Date) <-> Alt/Az (Horizontal)
- * - J2000 to Epoch of Date precession (required by CosmoPilot ESP32 firmware)
+ * - J2000 to Epoch of Date precession (required by DobsonPilot ESP32 firmware)
  * - Visibility check (Altitude >= 10.0 degrees)
  * - Ephemerides for Solar System bodies (Sun, Moon, Planets)
  */

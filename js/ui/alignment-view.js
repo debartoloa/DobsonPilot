@@ -1,6 +1,6 @@
 /**
  * Dobson Pilot - 1-Star & 2-Star Alignment Engine
- * High-fidelity implementation conforming to CosmoPilot firmware protocol:
+ * High-fidelity implementation conforming to DobsonPilot firmware protocol:
  * - 1-Star: Start Calibration -> Pick star (mag <= 4.0, search, Visible) -> "Align to [name]" -> Scope/App joystick -> Finish Calibration (CMD STAR_1_CALIB)
  * - 2-Star: Center 1st star -> Finish First Star (CMD STAR_2_CALIB) -> Pick 2nd star (angular sep >= 30°) -> Auto slew (CMD NEXT) -> Fine centering -> Finish Calibration (CMD FINISH_2_STAR_CALIB)
  * - J2000 -> Equator of date precession before sending star coordinates
