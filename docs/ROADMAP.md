@@ -16,6 +16,8 @@ Questo documento raccoglie le idee e gli interventi pianificati per migliorare l
 - [ ] **Supporto Futuro Astrofotografia Avanzata**
   - Valutare il controllo di un eventuale **3° asse Derotatore di Campo** sul focheggiatore.
   - Valutare un bridge/protocollo per **Autoguida (Pulse Guiding)**.
+- [ ] **Bus di Comunicazione Esterno per Dispositivi Terzi**
+  - Implementare un bus dedicato (es. UART / I2C / CAN / ESP-NOW / WebSocket) attraverso cui altri dispositivi esterni (pulsantiere dedicate, sensori, autoguide o MCU secondari) possano inviare comandi di movimento e ricevere stato dal **DobsonPilot Firmware**.
 
 ---
 
