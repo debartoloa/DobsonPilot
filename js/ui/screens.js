@@ -374,7 +374,10 @@ export const Screens = {
 
         <div style="display: flex; flex-direction: column; gap: 10px;">
           ${!status.connected ? `
-            <button class="btn-gold btn-block" id="btn-start-scan">
+            <button class="btn-gold btn-block" id="btn-connect-wifi">
+              <span>Connetti WiFi AP (iOS / 192.168.4.1)</span>
+            </button>
+            <button class="btn-sm btn-block" id="btn-start-scan" style="min-height: 44px;">
               ${ICONS.ble} <span>Start Scan (Web Bluetooth)</span>
             </button>
             <button class="btn-sm btn-block" id="btn-toggle-mock" style="min-height: 44px;">
@@ -385,15 +388,21 @@ export const Screens = {
               Disconnetti
             </button>
           `}
+          <div id="conn-error-box" style="display: none; padding: 10px 12px; border-radius: 10px; background: rgba(239, 68, 68, 0.14); border: 1px solid var(--danger-color); color: #fca5a5; font-size: 0.85rem;"></div>
         </div>
       </div>
 
       <div class="config-card">
-        <div class="card-title">Piattaforme Supportate</div>
+        <div class="card-title">Piattaforme & Connessione</div>
         <div class="card-description" style="margin-bottom: 0;">
-          • <strong>Android & Desktop:</strong> Google Chrome / Edge supportano nativamente Web Bluetooth (HTTPS richiesto).<br><br>
-          • <strong>iPhone / iPad (iOS):</strong> Apple Safari non include Web Bluetooth. Installa e apri questa PWA con il browser gratuito <strong>Bluefy</strong>.
+          • <strong>iPhone / iPad (Safari):</strong> Collegati alla rete WiFi <code>DobsonPilot-AP</code> (password <code>dobsonpilot</code>) e apri <code>http://192.168.4.1</code>.<br><br>
+          • <strong>Android & Desktop:</strong> Puoi usare sia il <strong>WiFi AP</strong> che <strong>Web Bluetooth</strong> (Chrome/Edge su HTTPS).
         </div>
+        ${transportManager.isLocalWifiHosted() ? `
+          <a href="/update" class="btn-sm btn-block" style="margin-top: 12px; text-align: center; text-decoration: none; display: block; line-height: 36px;">
+            Aggiorna Firmware OTA (/update)
+          </a>
+        ` : ""}
       </div>
 
       <div class="config-card">
@@ -407,16 +416,44 @@ export const Screens = {
     `;
 
     // Hook events
+    const errBox = el.querySelector("#conn-error-box");
+    const showConnError = (msg) => {
+      if (errBox) {
+        errBox.textContent = msg;
+        errBox.style.display = "block";
+      }
+    };
+
+    const btnWifi = el.querySelector("#btn-connect-wifi");
+    if (btnWifi) {
+      btnWifi.addEventListener("click", async () => {
+        try {
+          if (errBox) errBox.style.display = "none";
+          btnWifi.disabled = true;
+          btnWifi.textContent = "Connessione WiFi in corso...";
+          await transportManager.connectWifi();
+          window.router.render();
+        } catch (err) {
+          btnWifi.disabled = false;
+          btnWifi.textContent = "Connetti WiFi AP (iOS / 192.168.4.1)";
+          showConnError(err.message);
+        }
+      });
+    }
+
     const btnScan = el.querySelector("#btn-start-scan");
     if (btnScan) {
       btnScan.addEventListener("click", async () => {
         try {
+          if (errBox) errBox.style.display = "none";
+          btnScan.disabled = true;
           btnScan.textContent = "Scansione in corso...";
           await transportManager.connectBle();
-        } catch (err) {
-          alert(`Errore scansione Bluetooth: ${err.message}`);
-        } finally {
           window.router.render();
+        } catch (err) {
+          btnScan.disabled = false;
+          btnScan.textContent = "Start Scan (Web Bluetooth)";
+          showConnError(`Errore Bluetooth: ${err.message}`);
         }
       });
     }

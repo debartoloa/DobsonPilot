@@ -320,11 +320,33 @@ class DobsonApp {
     // 6. Register Service Worker for offline PWA
     this.registerServiceWorker();
 
-    // 7. Auto-reconnect if enabled
-    if (appState.settings.autoReconnect) {
+    // 7. Auto-connect WiFi AP when hosted on ESP32-S3, else BLE auto-reconnect
+    if (this.transportManager.isLocalWifiHosted()) {
+      this.loadFirmwareInfo();
+      setTimeout(() => {
+        this.transportManager.connectWifi().catch((err) => {
+          console.warn("WiFi AP auto-connect failed:", err);
+        });
+      }, 300);
+    } else if (appState.settings.autoReconnect) {
       setTimeout(() => {
         this.transportManager.bleTransport.tryAutoReconnect().catch(() => {});
       }, 1000);
+    }
+  }
+
+  async loadFirmwareInfo() {
+    try {
+      const res = await fetch("/api/info", { cache: "no-store" });
+      if (res.ok) {
+        const info = await res.json();
+        if (info.fw_version) {
+          appState.telescopeSettings.firmwareVersion = `v${info.fw_version} (${info.hw_profile || "ESP32-S3"})`;
+          appState.emit("telescope_settings_updated", appState.telescopeSettings);
+        }
+      }
+    } catch (e) {
+      // Optional endpoint when hosted outside ESP32-S3
     }
   }
 

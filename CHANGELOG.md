@@ -2,6 +2,13 @@
 
 Tutte le modifiche rilevanti a **Dobson Pilot** sono documentate in questo file secondo il formato [Keep a Changelog](https://keepachangelog.com/it/1.0.0/) e il [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-02
+
+### Added
+- Nuovo trasporto WiFi WebSocket (`js/transport/ws-transport.js`) compatibile con Safari iOS quando la PWA è servita dall'Access Point ESP32-S3 (`http://192.168.4.1`).
+- Connessione automatica al WebSocket locale (`/ws`) e lettura metadati firmware (`/api/info`) all'avvio su rete AP, più link diretto a `/update` per aggiornamento OTA.
+- Pulsante **Connetti WiFi AP** nella schermata di connessione con stato di caricamento ed errori espliciti.
+
 ## [1.1.0] - 2026-11-15
 
 ### Added

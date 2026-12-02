@@ -4,7 +4,7 @@
  * to ensure newly deployed code loads immediately.
  */
 
-const CACHE_NAME = "dobson-pilot-v11.4";
+const CACHE_NAME = "dobson-pilot-v11.5";
 
 const ASSETS_TO_CACHE = [
   "./",
@@ -24,6 +24,7 @@ const ASSETS_TO_CACHE = [
   "./js/i18n/pt.json",
   "./js/transport/transport.js",
   "./js/transport/ble-transport.js",
+  "./js/transport/ws-transport.js",
   "./js/transport/mock-transport.js",
   "./js/transport/command-queue.js",
   "./js/transport/protocol.js",

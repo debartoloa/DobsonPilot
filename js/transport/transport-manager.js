@@ -5,6 +5,7 @@
  */
 
 import { BleTransport } from "./ble-transport.js";
+import { WsTransport } from "./ws-transport.js";
 import { MockTransport } from "./mock-transport.js";
 import { CommandQueue } from "./command-queue.js";
 import { appState } from "../state.js";
@@ -12,18 +13,20 @@ import { appState } from "../state.js";
 export class TransportManager {
   constructor() {
     this.bleTransport = new BleTransport();
+    this.wsTransport = new WsTransport();
     this.mockTransport = new MockTransport();
     this.activeTransport = this.bleTransport;
     this.commandQueue = new CommandQueue(this.activeTransport);
 
-    this.bindTransportEvents(this.bleTransport, false);
-    this.bindTransportEvents(this.mockTransport, true);
+    this.bindTransportEvents(this.bleTransport, false, "BLE");
+    this.bindTransportEvents(this.wsTransport, false, "WiFi");
+    this.bindTransportEvents(this.mockTransport, true, "Mock");
   }
 
-  bindTransportEvents(transport, isMock) {
+  bindTransportEvents(transport, isMock, label = "BLE") {
     transport.on("connected", (info) => {
       appState.updateConnection(true, info.deviceName, isMock, info.deviceId);
-      appState.addLog("INFO", `Connesso a ${info.deviceName} (${isMock ? "Mock" : "BLE"})`);
+      appState.addLog("INFO", `Connesso a ${info.deviceName} (${label})`);
     });
 
     transport.on("disconnected", (info) => {
@@ -100,9 +103,31 @@ export class TransportManager {
 
   async connectBle() {
     if (this.activeTransport !== this.bleTransport) {
-      await this.setUseMock(false);
+      if (this.activeTransport.connected) {
+        await this.activeTransport.disconnect();
+      }
+      this.activeTransport = this.bleTransport;
+      this.commandQueue.setTransport(this.bleTransport);
     }
     return this.bleTransport.connect();
+  }
+
+  async connectWifi(url) {
+    if (this.activeTransport !== this.wsTransport) {
+      if (this.activeTransport.connected) {
+        await this.activeTransport.disconnect();
+      }
+      this.activeTransport = this.wsTransport;
+      this.commandQueue.setTransport(this.wsTransport);
+    }
+    return this.wsTransport.connect(url);
+  }
+
+  isLocalWifiHosted() {
+    if (typeof window === "undefined" || !window.location) return false;
+    if (window.location.protocol !== "http:") return false;
+    const host = window.location.hostname;
+    return host === "192.168.4.1" || host.endsWith(".local");
   }
 
   async disconnect() {
